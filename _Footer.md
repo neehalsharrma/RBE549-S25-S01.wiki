@@ -1,0 +1,1 @@
+All work in this repository is covered under the GNU GPLv3 and CC BY-SA 4.0 licences where applicable. Please read your course's [Academic Collaboration Policy and Honour Code](https://pear.wpi.edu/teaching/rbe549/spring2025.html#honorcode) to understand how you may or may not utilize the content stored herein.
