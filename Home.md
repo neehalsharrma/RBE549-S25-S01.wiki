@@ -9,5 +9,5 @@ This wiki and its associated repository contain all my notes and homework / proj
 The best way to view this wiki is [online version on GitHub](https://github.com/neehalsharrma/RBE549-S25-S01/wiki). The sidebar contains a table of contents to help you navigate the content in this repository. There are three main sections:
 
 - **Concepts:** Fundamental theory and mathematical formulations
-- **Codref:** Quickref code documentation snippets
+- **Coderef:** Quickref code documentation snippets
 - **Assignments:** Homework / project / exam submissions for the course
