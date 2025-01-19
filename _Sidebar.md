@@ -1,17 +1,17 @@
-# Concepts
+## Concepts
 - 
 
-# Assignments
+## Assignments
 
-## Homeworks
+### Homeworks
 - HW0: Alohomora
 - HW1: AutoCalib
 
-## Projects
+### Projects
 - P1: My AutoPano
 - P2: Building Built in Minutes -- SfM and NeRF
 - P3: Einstein Vision
 
-## Exams
+### Exams
 - Midterm 1
 - Midterm 2
