@@ -1,4 +1,4 @@
-![Banner from the course website](RBE549-S25-S01.wiki/assets/course-banner.png)
+![Banner from the course website at https://pear.wpi.edu/teaching/rbe549/spring2025.html](../assets/course-banner.png)
 
 # Welcome to the RBE549-S25-S01 wiki!
 
