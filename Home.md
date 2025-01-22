@@ -6,7 +6,7 @@ This wiki and its associated repository contain all my notes and homework / proj
 
 ## How to Use this Wiki
 
-The best way to view this wiki is [online version on GitHub](https://github.com/neehalsharrma/RBE549-S25-S01/wiki). The sidebar contains a table of contents to help you navigate the content in this repository. There are three main sections:
+The best way to view this wiki is the [online version on GitHub](https://github.com/neehalsharrma/RBE549-S25-S01/wiki). The sidebar contains a table of contents to help you navigate the content in this repository. There are three main sections:
 
 - **Concepts:** Fundamental theory and mathematical formulations
 - **Coderef:** Quickref code documentation snippets
