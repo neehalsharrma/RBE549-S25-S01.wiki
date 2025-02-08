@@ -1,5 +1,13 @@
 # VS Code + WSL Development Environment Setup
 
+<details>
+<summary><b>Table of Contents</b></summary>
+
+- [Basic Installation](#basic-installation)
+- [Interactive Development with Virtual Environments](#interactive-development-with-virtual-environments)
+- [Further Reading](#further-reading)
+</details>
+
 While I recommend natively installing Linux -- either [dual-booting both OSes](https://www.howtogeek.com/i-daily-drive-both-windows-and-linux-heres-why/) if you want to keep using Windows like me, or [using Linux as your daily driver](https://www.howtogeek.com/i-am-not-a-programmer-but-linux-is-my-daily-driver/) -- I make extensive use of the [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/about) virtualization environment connected to Visual Studio Code for most of my development needs.
 
 > [!IMPORTANT]
