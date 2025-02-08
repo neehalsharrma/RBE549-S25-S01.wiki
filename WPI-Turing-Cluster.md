@@ -87,16 +87,16 @@ SLURM uses bash scripts to submit jobs to the cluster through a Job Scheduler. E
 
 ```sh
 #!/bin/bash
-#SBATCH -N 1                      # 1 compute node
-#SBATCH -n 4                      # 4 CPU cores
-#SBATCH --mem=8g                  # 8GB memory
-#SBATCH -J "Train Model"          # Job name
-#SBATCH -o train_model.out        # Output log (optional)
-#SBATCH -e train_model.err        # Error log (optional)
-#SBATCH -p academic               # Partition
-#SBATCH -t 01:00:00               # 1h runtime
-#SBATCH --gres=gpu:1              # 2 GPUs
-#SBATCH -C "A100|V100"            # Choose betwee available A100/V100 GPUs
+#SBATCH -N 1               # 1 compute node
+#SBATCH -n 4               # 4 CPU cores
+#SBATCH --mem=8g           # 8GB memory
+#SBATCH -J "Train Model"   # Job name
+#SBATCH -o train_model.out # Output log (optional)
+#SBATCH -e train_model.err # Error log (optional)
+#SBATCH -p academic        # Partition
+#SBATCH -t 01:00:00        # 1h runtime
+#SBATCH --gres=gpu:1       # 2 GPUs
+#SBATCH -C "A100|V100"     # Choose betwee available A100/V100 GPUs
 ```
 
 Later lines in the script load modules, virtual environments, and other necessary variables:
@@ -121,16 +121,16 @@ python train_model.py # Run your scripts
 
 ```sh
 #!/bin/bash
-#SBATCH -N 1                      # 1 compute node
-#SBATCH -n 4                      # 4 CPU cores
-#SBATCH --mem=8g                  # 8GB memory
-#SBATCH -J "Train Model"          # Job name
-#SBATCH -o train_model.out        # Output log (optional)
-#SBATCH -e train_model.err        # Error log (optional)
-#SBATCH -p academic               # Partition
-#SBATCH -t 01:00:00               # 1h runtime
-#SBATCH --gres=gpu:1              # 2 GPUs
-#SBATCH -C "A100|V100"            # Choose betwee available A100/V100 GPUs
+#SBATCH -N 1               # 1 compute node
+#SBATCH -n 4               # 4 CPU cores
+#SBATCH --mem=8g           # 8GB memory
+#SBATCH -J "Train Model"   # Job name
+#SBATCH -o train_model.out # Output log (optional)
+#SBATCH -e train_model.err # Error log (optional)
+#SBATCH -p academic        # Partition
+#SBATCH -t 01:00:00        # 1h runtime
+#SBATCH --gres=gpu:1       # 2 GPUs
+#SBATCH -C "A100|V100"     # Choose betwee available A100/V100 GPUs
 
 # If necessary, include the specific versions required
 module load python/X,YY.Z
