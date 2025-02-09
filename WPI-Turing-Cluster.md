@@ -34,7 +34,7 @@ Start by [requesting access to the cluster](https://arc.wpi.edu/computing/accoun
 Start by opening an SSH session to the cluster:
 
 ```sh
-ssh username@turing.wpi.edu # username is the same as the one on your email address
+ssh username@turing.wpi.edu   # username is the same as the one on your email address
 ```
 
 You may be prompted to enter a password -- enter the same one that you use for your WPI email. You will also be prompted to save an SSH fingerprint, which allows for verifying the authenticity of the server you SSH into.
@@ -45,8 +45,8 @@ You may be prompted to enter a password -- enter the same one that you use for y
 After successfully entering your password, your terminal prompt will change:
 
 ```sh
-user@MACHINE:/path$  # Before
-username@login-01:~$ # After (you might also get login-02 or 03)
+user@MACHINE:/path$     # Before
+username@login-01:~$    # After (you might also get login-02 or 03)
 ```
 
 You can now run commands, clone repositories into your storage partition, and set up compute jobs!
@@ -56,10 +56,10 @@ You can now run commands, clone repositories into your storage partition, and se
 The terminal only has access to a few pre-approved modules you can load into your session -- [you can't use apt to install anything](https://docs.turing.wpi.edu/software/modules/) and GUI applications don't work like they do normally. You can list the modules currently loaded into your session as well as the modules available on the server that you can load using the commands below:
 
 ```sh
-module list            # Lists currently loaded modules
-module avail           # Lists all modules available to load
-module load modulename # Load modulename into your session
-module --help          # Help with the module command
+module list               # Lists currently loaded modules
+module avail              # Lists all modules available to load
+module load modulename    # Load modulename into your session
+module --help             # Help with the module command
 ```
 
 For the most part, all you'll need is `module load python` to load the latest Python version on the server into your session (3.13.1 as of this writing). Depending on your workflow, feel free to also load other modules as applicable, such as `cuda` for NVIDIA CUDA access, if you don't have them in your package requirements already.
@@ -68,9 +68,9 @@ For the most part, all you'll need is `module load python` to load the latest Py
 > `pip` does not work out-of-the-box! The modules are self-contained -- you will have to use `python -m pip` instead to install packages:
 >
 > ```sh
-> python -m ensurepip                     # This uses locally bundled files to install pip on the system
-> python -m pip install                   # To install any package
-> python -m pip freeze > requirements.txt # Freezing venv requirements
+> python -m ensurepip                        # This uses locally bundled files to install pip on the system
+> python -m pip install                      # To install any package
+> python -m pip freeze > requirements.txt    # Freezing venv requirements
 > ```
 > `python -m venv` still works the same as before when maintaining virtual environments. **Please use virtual environments; it will make your development on the cluster much easier.**
 
@@ -87,16 +87,14 @@ SLURM uses bash scripts to submit jobs to the cluster through a Job Scheduler. E
 
 ```sh
 #!/bin/bash
-#SBATCH -N 1               # 1 compute node
-#SBATCH -n 4               # 4 CPU cores
-#SBATCH --mem=8g           # 8GB memory
-#SBATCH -J "Train Model"   # Job name
-#SBATCH -o train_model.out # Output log (optional)
-#SBATCH -e train_model.err # Error log (optional)
-#SBATCH -p academic        # Partition
-#SBATCH -t 01:00:00        # 1h runtime
-#SBATCH --gres=gpu:1       # 2 GPUs
-#SBATCH -C "A100|V100"     # Choose betwee available A100/V100 GPUs
+#SBATCH -n 4                 # 4 CPU cores
+#SBATCH --mem=8g             # 8GB memory
+#SBATCH -J "Job Name"        # Job name
+#SBATCH -o job_output.out    # Output log (optional)
+#SBATCH -e job_err.err       # Error log (optional)
+#SBATCH -p academic          # Partition
+#SBATCH -t 02:00:00          # 2h runtime
+#SBATCH -G 2                 # 2 GPUs
 ```
 
 Later lines in the script load modules, virtual environments, and other necessary variables:
@@ -117,29 +115,32 @@ python train_model.py # Run your scripts
 ```
 
 <details>
-<summary><b>View the full file here:</b></summary>
+<summary><b>View an example file here:</b></summary>
 
 ```sh
 #!/bin/bash
-#SBATCH -N 1               # 1 compute node
-#SBATCH -n 4               # 4 CPU cores
-#SBATCH --mem=8g           # 8GB memory
-#SBATCH -J "Train Model"   # Job name
-#SBATCH -o train_model.out # Output log (optional)
-#SBATCH -e train_model.err # Error log (optional)
-#SBATCH -p academic        # Partition
-#SBATCH -t 01:00:00        # 1h runtime
-#SBATCH --gres=gpu:1       # 2 GPUs
-#SBATCH -C "A100|V100"     # Choose betwee available A100/V100 GPUs
+#SBATCH -J "P1 Data Generation"     # Job name
+#SBATCH -o job_output.out           # Output log
+#SBATCH -e job_err.err              # Error log
+#SBATCH -p academic                 # Partition
+#SBATCH -t 02:00:00                 # 2h runtime
+#SBATCH -G 2                        # 2 GPUs
 
 # If necessary, include the specific versions required
-module load python/X,YY.Z
-module load cuda/XX.YY.Z
+module load python
 
-# If you don't want to create an environment for the job, use your existing one
-source /home/username/venv-name/bin/activate
+# Define the paths to your project directories here
+DIR_PATH="/home/nasharrma/RBE549-P1-MyAutoPano/"
+REPO_PATH="${DIR_PATH}/RBE549-S25-S01"
 
-python train_model.py # Run your scripts
+# Create an environment for the job
+python -m venv ${DIR_PATH}/P1-venv
+source ${DIR_PATH}/P1-venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r ${REPO_PATH}/requirements.txt
+
+# Run the main wrapper file with relevant arguments
+python ${REPO_PATH}/P1-MyAutoPano/Phase2/Code/Wrapper.py
 ```
 
 </details>
@@ -147,15 +148,15 @@ python train_model.py # Run your scripts
 You now have all you need to [submit your job](https://docs.turing.wpi.edu/getting-started/submitting/)! The following commands will help you manage your jobs:
 
 ```sh
-sbatch train_model.sh # Submit your job script
+sbatch turing_job.sh    # Submit your job script
 
 # Monitor your jobs
-squeue --me                # List all jobs with job IDs
-watch squeue --me          # Monitor real-time job status
-watch tail train_model.out # Watch real-time job output
+squeue --me                  # List all jobs with job IDs
+watch squeue --me            # Monitor real-time job status
+watch tail job_output.out    # Watch real-time job output
 
 # Cancel your jobs
-scancel job-id # Replace job-id with the ID you get from squeue
+scancel job-id    # Replace job-id with the ID you get from squeue
 ```
 
 > [!TIP]
@@ -166,15 +167,15 @@ scancel job-id # Replace job-id with the ID you get from squeue
 Aside from simply setting up jobs, you can also use `sinteractive` to request timed access to compute resources to run commands interactively:
 
 ```sh
-sinteractive # This will start interactive prompts for resource allocation
+sinteractive    # This will start interactive prompts for resource allocation
 
 # You will be prompted to specify resource allocation
 INFO: >Please enter your resource requirements.<
 How many CPU cores? :: 4
-How many GPUs? :: 2 # Maximum limit as of this writing
+How many GPUs? :: 2    # Maximum limit as of this writing
 GPU Type (or leave blank for any)? :: 
 How much memory (in MB)? :: 4096
-How many minutes do you need? :: 120 # Maximum limit as of this writing
+How many minutes do you need? :: 120    # Maximum limit as of this writing
 What partition? :: academic
 
 # SLURM will start allocating your resources (or throw an error if you break limits such as >2 GPUs requested)
