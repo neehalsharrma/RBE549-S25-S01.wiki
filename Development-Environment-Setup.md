@@ -1,7 +1,7 @@
 # VS Code + WSL Development Environment Setup
 
 <details>
-<summary><b>Table of Contents</b></summary>
+<summary><b>TABLE OF CONTENTS</b></summary>
 
 - [Basic Installation](#basic-installation)
 - [Interactive Development with Virtual Environments](#interactive-development-with-virtual-environments)
