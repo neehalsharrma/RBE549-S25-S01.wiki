@@ -1,7 +1,7 @@
 # WPI High-Performance Computing Resources
 
 <details>
-<summary><b>Table of Contents</b></summary>
+<summary><b>TABLE OF CONTENTS</b></summary>
 
 - [Accessing the Turing Cluster](#accessing-the-turing-cluster)
 - [Development Environment Setup](#development-environment-setup)
