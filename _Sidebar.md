@@ -1,6 +1,10 @@
 # [[Home]] 
 
 ## Concepts
+- Fourier Transform
+- Homography
+- Image filters in Frequency Domain
+- Tensor DLT
 - 
 
 ## Code Reference
@@ -11,7 +15,7 @@
 
 ### Homeworks
 - HW0: Alohomora
-- HW1: AutoCalib
+- [[HW1: AutoCalib]]
 
 ### Projects
 - P1: My AutoPano
