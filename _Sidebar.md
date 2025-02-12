@@ -15,7 +15,7 @@
 
 ### Homeworks
 - HW0: Alohomora
-- [[HW1: AutoCalib]]
+- [[HW1: MyAutoCalib]]
 
 ### Projects
 - P1: My AutoPano
