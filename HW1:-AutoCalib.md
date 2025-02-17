@@ -1,4 +1,4 @@
-# HW1: My AutoCalib
+# HW1: AutoCalib
 
 <details>
 <summary><b>TABLE OF CONTENTS</b></summary>
