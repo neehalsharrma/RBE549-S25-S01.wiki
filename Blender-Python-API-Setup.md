@@ -4,7 +4,7 @@
 <summary><b>TABLE OF CONTENTS</b></summary>
 
 - [Installation and Setup](#installation-and-setup)
-- [Running Scripts](#running-scripts)
+- [Basic API Glossary](#basic-api-glossary)
 - [Further Reading](#further-reading)
 
 ---
@@ -26,7 +26,7 @@ Start by installing Blender. You may either download the release from the websit
 sudo snap install blender --classic
 ```
 
-The `--classic` trigger allows for the downloaded snap to function like a standard package with full access to the system. This is the default option.
+The `--classic` flag allows for the downloaded snap to function like a standard package with full access to the system. This is the default option.
 
 Blender ships with an [embedded Python interpreter](https://docs.blender.org/api/current/info_overview.html#python-in-blender) (Python 3.11.11 as of Blender 4.4). We'll use this interpreter to create our `venv`:
 
@@ -41,9 +41,22 @@ python -m venv /path/to/venv
 Barring this one change, the rest of the setup process should be identical. Now, any operations using the `venv` will be executed using Blender's embedded interpreter.
 
 > [!NOTE]
-> There appears to be a way to [use an external Python interpreter](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions) so that you may avail of other packages, but I won't cover it in great detail for now because of its relative complexity.
+> There appears to be a way to [use an external Python interpreter](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions), but I won't cover it in great detail for now because of its relative complexity.
 
-## Running Scripts
+Finally, install the [Blender Python API](https://pypi.org/project/bpy/) package:
+
+```sh
+pip install bpy
+```
+
+> [!NOTE]
+> `bpy` seems to rely on a older version of numpy (specifically 1.26.4 as of Blender 4.4), so you may run into warnings. You'll need to reinstall the older version of numpy then:
+>
+> ```sh
+> pip install numpy==1.26    # Use the --force-reinstall flag just in case
+> ```
+
+## Basic API Glossary
 
 > TODO: Complete
 
