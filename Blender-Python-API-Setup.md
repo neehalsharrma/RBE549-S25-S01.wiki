@@ -11,7 +11,7 @@
 
 </details>
 
-Blender is a powerful 3D rendering application that comes in handy during the [[Einstein Vision Project|P3: Einstein Vision]] to render camera views and create easy visualization renders of your CV pipelines. The [Blender Python API](https://docs.blender.org/api/current/index.html) provides extensive references to understand how to develop scripts that use the Blender runtime without having to manually operate the application.
+Blender is a powerful 3D animation software that comes in handy during the [[Einstein Vision Project|P3: Einstein Vision]] to render camera views and create easy visualization renders of your CV pipelines. The [Blender Python API](https://docs.blender.org/api/current/index.html) provides extensive references to understand how to develop scripts that use the Blender runtime without having to manually operate the application.
 
 > [!IMPORTANT]
 > This tutorial uses [Blender 4.4](https://www.blender.org/download/releases/4-4/) -- I didn't recognize the version I was using until much later. While we aren't using any experimental Blender features, I still recommend using the most recent LTS release ([4.2 LTS](https://www.blender.org/download/releases/4-2/) as of this writing) instead to eliminate any annoying non-LTS bugs.
@@ -20,13 +20,28 @@ Blender is a powerful 3D rendering application that comes in handy during the [[
 
 ## Installation and Setup
 
-Start by installing Blender. You may either download the release from the website and extract the tarball (`.tar.xz` or `.txz`) [using the tar command](https://linuxhandbook.com/basic-tar-commands/) or install the snap release from the snap store:
+Start by installing Blender. You may either download the release from the website and [extract the tarball](https://linuxhandbook.com/basic-tar-commands/), or install the snap release from the snap store:
 
 ```sh
 sudo snap install blender --classic
 ```
 
-The `--classic` allows for the downloaded snap to function like a standard package with full access to the system. This is the default option.
+The `--classic` trigger allows for the downloaded snap to function like a standard package with full access to the system. This is the default option.
+
+Blender ships with an [embedded Python interpreter](https://docs.blender.org/api/current/info_overview.html#python-in-blender) (Python 3.11.11 as of Blender 4.4). We'll use this interpreter to create our `venv`:
+
+```sh
+# Instead of using this:
+python -m venv /path/to/venv
+
+# Use this instead (assuming you installed snap, else find the path):
+/snap/blender/current/4.4/python/bin/python3.11 -m venv /path/to/venv
+```
+
+Barring this one change, the rest of the setup process should be identical. Now, any operations using the `venv` will be executed using Blender's embedded interpreter.
+
+> [!NOTE]
+> There appears to be a way to [use an external Python interpreter](https://docs.blender.org/api/current/info_tips_and_tricks.html#bundled-python-extensions) so that you may avail of other packages, but I won't cover it in great detail for now because of its relative complexity.
 
 ## Running Scripts
 
