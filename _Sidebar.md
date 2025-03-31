@@ -5,11 +5,11 @@
 - Homography
 - Image filters in Frequency Domain
 - Tensor DLT
-- 
 
 ## Code Reference
 - [[Development Environment Setup]]
 - [[WPI Turing Cluster]]
+- [[Blender Python API Setup]]
 
 ## Assignments
 
@@ -22,7 +22,3 @@
 - [[P2: Building Built in Minutes - SfM and NeRF]]
 - [[P3: Einstein Vision]]
 - [[P4: Deep and Un-Deep VIO]]
-
-### Exams
-- [[Midterm 1]]
-- [[Midterm 2]]
